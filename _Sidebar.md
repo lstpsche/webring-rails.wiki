@@ -9,13 +9,13 @@
 ## Reference
 
 - [Models](Models)
-  - [Member](Models#member-model)
+  - [Member](Models#webringmember)
 - [Modules](Modules)
-  - [Navigation](Modules#navigation-module)
+  - [Navigation](Modules#webringnavigation)
 - [Controllers](Controllers)
-  - [Navigation](Controllers#navigation-controller)
-  - [Members](Controllers#members-controller)
-  - [Widget](Controllers#widget-controller)
+  - [Navigation](Controllers#webringnavigationcontroller)
+  - [Members](Controllers#webringmemberscontroller)
+  - [Widget](Controllers#webringwidgetcontroller)
 - [Widget](Widget)
 
 ## For Developers

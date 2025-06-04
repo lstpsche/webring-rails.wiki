@@ -3,12 +3,12 @@ Webring for Rails provides the following features:
 ## Core Features
 
 - **Complete Model-Controller structure** for managing webring members
-  - [Member model](Models.md#user-content-webringmember) with UID generation and validation
-  - [Navigation controller](Controllers.md#user-content-webringnavigationcontroller) for webring traversal
-  - [Members controller](Controllers.md#user-content-webringmemberscontroller) with full CRUD functionality
+  - [Member model](Models#webringmember) with UID generation and validation
+  - [Navigation controller](Controllers#webringnavigationcontroller) for webring traversal
+  - [Members controller](Controllers#webringmemberscontroller) with full CRUD functionality
 
 - **Circular navigation system** between member websites
-  - [Navigation module](Modules.md#user-content-webringnavigation) provides next/previous/random traversal
+  - [Navigation module](Modules#webringnavigation) provides next/previous/random traversal
   - Secure redirections with `allow_other_host` support
   - Handles edge cases when members are added or removed
 
@@ -17,9 +17,9 @@ Webring for Rails provides the following features:
   - Prevents sequential ID enumeration attacks
   - Automatic generation for new members
 
-- **[Embeddable JavaScript widget](Widget.md)** for easy member site integration
-  - [Widget controller](Controllers.md#user-content-webringwidgetcontroller)
-  - [Customizable appearance](Widget.md) and behavior
+- **[Embeddable JavaScript widget](Widget)** for easy member site integration
+  - [Widget controller](Controllers#webringwidgetcontroller)
+  - [Customizable appearance](Widget) and behavior
 
 ## Generators
 
@@ -40,6 +40,6 @@ WebringRails provides several generators to help you set up webring functionalit
   rails generate webring:controller
   ```
 
-See [Installation](Installation.md) for detailed setup instructions.
+See [Installation](Installation) for detailed setup instructions.
 
-For development information and contributing to the gem, see [Development](Development.md).
+For development information and contributing to the gem, see [Development](Development).

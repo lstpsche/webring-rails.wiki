@@ -49,7 +49,7 @@ bundle install
 ```ruby
 # config/routes.rb
 Rails.application.routes.draw do
-  mount Webring::Engine => "/webring"
+  mount Webring::Engine => '/webring', as: 'webring'
 
   # Your other routes...
 end
