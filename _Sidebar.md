@@ -1,16 +1,16 @@
 ## Documentation
 
-- ### [Home](Home)
-- ### [Installation](Installation)
-- ### [Features](Features)
+- [Home](Home)
+- [Installation](Installation)
+- [Features](Features)
 
 ## Reference
 
-- ### [Models](Models)
-- ### [Modules](Modules)
-- ### [Controllers](Controllers)
-- ### [Widget](Widget)
+- [Models](Models)
+- [Modules](Modules)
+- [Controllers](Controllers)
+- [Widget](Widget)
 
 ## For Developers
 
-- ### [Development](Development)
+- [Development](Development)
