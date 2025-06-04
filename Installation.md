@@ -3,7 +3,7 @@
 > [!WARNING]
 > We recommend installing the gem using the [Quick Start](#quick-start) method below, as it automatically sets up all necessary components and is the easiest way to get started.
 
-## Quick Start {#quick-start}
+## Quick Start
 
 Add this line to your application's Gemfile:
 
@@ -30,7 +30,7 @@ rails generate webring:controller
 rails db:migrate
 ```
 
-## Manual Setup {#manual-setup}
+## Manual Setup
 
 If you prefer to set things up step by step:
 

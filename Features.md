@@ -5,12 +5,12 @@ Webring for Rails provides the following features:
 ## Core Features
 
 - **Complete Model-Controller structure** for managing webring members
-  - [Member model](Models.md#webring-member) with UID generation and validation
-  - [Navigation controller](Controllers.md#navigation-controller) for webring traversal
-  - [Members controller](Controllers.md#members-controller) with full CRUD functionality
+  - [Member model](Models.md#user-content-webringmember) with UID generation and validation
+  - [Navigation controller](Controllers.md#user-content-webringnavigationcontroller) for webring traversal
+  - [Members controller](Controllers.md#user-content-webringmemberscontroller) with full CRUD functionality
 
 - **Circular navigation system** between member websites
-  - [Navigation module](Modules.md#webring-navigation) provides next/previous/random traversal
+  - [Navigation module](Modules.md#user-content-webringnavigation) provides next/previous/random traversal
   - Secure redirections with `allow_other_host` support
   - Handles edge cases when members are added or removed
 
@@ -20,7 +20,7 @@ Webring for Rails provides the following features:
   - Automatic generation for new members
 
 - **[Embeddable JavaScript widget](Widget.md)** for easy member site integration
-  - [Widget controller](Controllers.md#widget-controller)
+  - [Widget controller](Controllers.md#user-content-webringwidgetcontroller)
   - [Customizable appearance](Widget.md) and behavior
 
 ## Generators

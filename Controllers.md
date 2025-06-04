@@ -1,6 +1,6 @@
 # Controllers
 
-## Webring::NavigationController {#navigation-controller}
+## Webring::NavigationController
 
 The Navigation controller is responsible for handling all webring navigation requests and redirecting users between member sites.
 
@@ -52,7 +52,7 @@ Rails.application.routes.draw do
 end
 ```
 
-## Webring::MembersController {#members-controller}
+## Webring::MembersController
 
 The Members controller provides full CRUD functionality for managing webring members:
 
@@ -125,7 +125,7 @@ namespace :admin_panel do
 end
 ```
 
-## Webring::WidgetController {#widget-controller}
+## Webring::WidgetController
 
 The Widget controller serves a JavaScript widget that can be embedded on member sites.
 
