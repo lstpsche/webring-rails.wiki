@@ -1,5 +1,3 @@
-# Widget
-
 The Webring Widget is a key component that allows member sites to display a navigation interface for the webring.
 
 ## Widget.js

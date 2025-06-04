@@ -1,5 +1,3 @@
-# Installation
-
 > [!WARNING]
 > We recommend installing the gem using the [Quick Start](#quick-start) method below, as it automatically sets up all necessary components and is the easiest way to get started.
 

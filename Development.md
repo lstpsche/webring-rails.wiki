@@ -1,5 +1,3 @@
-# Development
-
 This page provides information for developers who want to contribute to or modify the Webring for Rails gem.
 
 ## Setting Up the Development Environment

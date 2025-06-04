@@ -1,5 +1,3 @@
-# Controllers
-
 ## Webring::NavigationController
 
 The Navigation controller is responsible for handling all webring navigation requests and redirecting users between member sites.

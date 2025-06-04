@@ -1,5 +1,3 @@
-# Features
-
 Webring for Rails provides the following features:
 
 ## Core Features
