@@ -14,6 +14,8 @@ The Member model includes:
 
 ### Navigation Methods
 
+The following navigation methods are provided by the [`Webring::Navigation`](Modules.md#webring-navigation) module:
+
 - `find_next(source_member_uid)` - Finds the next member after the given UID
 - `find_previous(source_member_uid)` - Finds the previous member before the given UID
 - `find_random(source_member_uid: nil)` - Finds a random member, excluding the source member

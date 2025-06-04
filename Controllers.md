@@ -58,13 +58,72 @@ The Members controller provides full CRUD functionality for managing webring mem
 
 ### Available Actions
 
-- `index` - Lists all webring members
-- `show` - Displays details for a specific member
-- `new` - Form for creating a new member
-- `create` - Creates a new webring member
-- `edit` - Form for editing an existing member
-- `update` - Updates an existing webring member
-- `destroy` - Deletes a webring member
+#### `index`
+- **Route**: GET /webring/members
+- **Parameters**: None
+- **Logic**: Retrieves all members ordered by creation time (newest first)
+- **View**: Renders `webring/members/index` view with `@members` containing all members
+
+#### `show`
+- **Route**: GET /webring/members/:id
+- **Parameters**: `id` (member's UID)
+- **Logic**: Finds the member by its UID
+- **View**: Renders `webring/members/show` view with `@member` containing the found member
+
+#### `new`
+- **Route**: GET /webring/members/new
+- **Parameters**: None
+- **Logic**: Initializes a new empty Member object
+- **View**: Renders `webring/members/new` view with `@member` containing the new member object
+
+#### `create`
+- **Route**: POST /webring/members
+- **Parameters**: `member[name]`, `member[url]`
+- **Logic**: Creates a new member with the provided parameters
+- **Result**:
+  - On success: Redirects to `admin_panel_member_path(@member)` (member show page) with a success notice
+  - On failure: Renders `webring/members/new` view with validation errors
+
+#### `edit`
+- **Route**: GET /webring/members/:id/edit
+- **Parameters**: `id` (member's UID)
+- **Logic**: Finds the member by its UID
+- **View**: Renders `webring/members/edit` view with `@member` containing the found member
+
+#### `update`
+- **Route**: PATCH/PUT /webring/members/:id
+- **Parameters**: `id` (member's UID), `member[name]`, `member[url]`
+- **Logic**: Updates the member with the provided parameters
+- **Result**:
+  - On success: Redirects to `admin_panel_member_path(@member)` (member show page) with a success notice
+  - On failure: Renders `webring/members/edit` view with validation errors
+
+#### `destroy`
+- **Route**: DELETE /webring/members/:id
+- **Parameters**: `id` (member's UID)
+- **Logic**: Deletes the specified member from the database
+- **Result**: Redirects to `admin_panel_members_url` (members index page) with a success notice
+
+### View Integration
+
+To use these views in your application, create the following files:
+
+- `app/views/webring/members/index.html.erb` - List of all members
+- `app/views/webring/members/show.html.erb` - Details for a single member
+- `app/views/webring/members/new.html.erb` - Form for creating a new member
+- `app/views/webring/members/edit.html.erb` - Form for editing a member
+- `app/views/webring/members/_form.html.erb` - Shared form partial for new/edit
+
+### Admin Panel Integration
+
+For the admin panel routes to work correctly, add to your routes:
+
+```ruby
+# config/routes.rb
+namespace :admin_panel do
+  resources :members
+end
+```
 
 ## Webring::WidgetController
 

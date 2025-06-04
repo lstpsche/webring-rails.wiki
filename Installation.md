@@ -98,15 +98,6 @@ end
 
 To properly integrate the webring in your host application:
 
-1. Set up default URL options for mailers in each environment:
-
-```ruby
-# config/environments/development.rb
-config.action_mailer.default_url_options = { host: 'localhost', port: 3000 }
-```
-
-2. Add root route in your application:
-
 ```ruby
 # config/routes.rb
 root to: 'home#index'
