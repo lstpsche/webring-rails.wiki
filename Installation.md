@@ -1,6 +1,9 @@
 # Installation
 
-## Quick Start
+> [!WARNING]
+> We recommend installing the gem using the [Quick Start](#quick-start) method below, as it automatically sets up all necessary components and is the easiest way to get started.
+
+## Quick Start {#quick-start}
 
 Add this line to your application's Gemfile:
 
@@ -27,7 +30,7 @@ rails generate webring:controller
 rails db:migrate
 ```
 
-## Manual Setup
+## Manual Setup {#manual-setup}
 
 If you prefer to set things up step by step:
 
@@ -80,18 +83,6 @@ end
 
 ```bash
 rails db:migrate
-```
-
-## Configuration Options
-
-You can configure the webring engine by creating an initializer:
-
-```ruby
-# config/initializers/webring.rb
-Webring.setup do |config|
-  # Set the primary key type (uuid recommended for production)
-  config.primary_key_type = :uuid
-end
 ```
 
 ## Setting Up Your Host Application

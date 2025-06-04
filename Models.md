@@ -1,6 +1,6 @@
 # Models
 
-## Webring::Member
+## Webring::Member {#member-model}
 
 The Member model is the core component of your webring, representing each site in the ring.
 

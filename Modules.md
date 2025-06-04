@@ -1,6 +1,6 @@
 # Modules
 
-## Webring::Navigation
+## Webring::Navigation {#navigation-module}
 
 The Navigation module provides methods for navigating through members in a webring pattern. It's designed to be extended by models that act as webring members.
 
