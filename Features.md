@@ -21,6 +21,11 @@ Webring for Rails provides the following features:
   - [Widget controller](Controllers#webringwidgetcontroller)
   - [Customizable appearance](Widget) and behavior
 
+- **Optional membership request system**
+  - [MembershipRequest model](Models#webringmembershiprequest) for handling join requests
+  - [MembershipRequests controller](Controllers#webringmembershiprequestscontroller) for submitting requests
+  - Simple approval workflow for managing new members
+
 ## Generators
 
 WebringRails provides several generators to help you set up webring functionality in your application:
@@ -37,7 +42,17 @@ WebringRails provides several generators to help you set up webring functionalit
 
 - **Navigation Controller Generator**: Creates the navigation controller with navigation actions
   ```bash
-  rails generate webring:controller
+  rails generate webring:navigation_controller
+  ```
+
+- **Membership Request Generator**: Creates the MembershipRequest model for handling join requests
+  ```bash
+  rails generate webring:membership_request
+  ```
+
+- **Membership Requests Controller Generator**: Creates the controller for handling membership requests
+  ```bash
+  rails generate webring:membership_requests_controller
   ```
 
 See [Installation](Installation) for detailed setup instructions.

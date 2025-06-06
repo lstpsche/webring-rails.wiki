@@ -69,3 +69,39 @@ end
 ```
 
 **Note**: The Navigation module requires models to have `uid` and `created_at` columns for its default implementation.
+
+## Webring::MembershipRequestActions
+
+The MembershipRequestActions module provides methods for handling membership request approval and rejection. It's designed to be included in models that handle membership requests.
+
+### Key Features
+
+- **Status management**: Updates the status of membership requests to `approved` or `rejected`
+- **Member creation**: Automatically creates a new member when a request is `approved`
+- **Association handling**: Manages the relationship between membership requests and members
+
+### Available Methods
+
+- `approve!`: Approves the membership request and creates a new member
+  - Sets the status to `approved`
+  - Creates a new Member with data from the request
+  - Associates the new Member with the request
+
+- `reject!`: Rejects the membership request
+  - Sets the status to `rejected`
+  - Does not create a new Member
+
+### Usage in Models
+
+The module is designed to be included in your membership request model:
+
+```ruby
+class YourMembershipRequest < ApplicationRecord
+  include Webring::MembershipRequestActions
+
+  # Your model code...
+end
+```
+
+> [!NOTE]
+> The MembershipRequestActions module assumes that the model has a `status` attribute (enum with `pending`, `approved`, `rejected` values) and appropriate status-related methods such as `pending?`, `approved?`, and `rejected?`.

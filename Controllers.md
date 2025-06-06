@@ -123,6 +123,54 @@ namespace :admin_panel do
 end
 ```
 
+## Webring::MembershipRequestsController
+
+The MembershipRequests controller handles submission of requests to join the webring.
+
+### Available Actions
+
+#### `new`
+- **Route**: GET /webring/membership_requests/new
+- **Parameters**: None
+- **Logic**: Initializes a new empty MembershipRequest object
+> [!NOTE]
+> You are responsible for creating the `webring/membership_requests/new.html.erb` view
+
+#### `create`
+- **Route**: POST /webring/membership_requests
+- **Parameters**: `membership_request[name]`, `membership_request[url]`, `membership_request[callback_email]`, `membership_request[description]`
+- **Logic**: Creates a new membership request with the provided parameters
+- **Result**:
+  - On success: Redirects to `root_path` with a success notice
+  - On failure: Renders `webring/membership_requests/new` view with validation errors
+
+### View Integration
+
+You need to create the following view file:
+
+- `app/views/webring/membership_requests/new.html.erb` - Form for submitting a membership request
+
+This view should include a form that collects the required information:
+
+```erb
+<%= form_with(model: @membership_request, url: webring.membership_requests_path, local: true) do |form| %>
+  <!-- Your form fields here -->
+  <%= form.label :name %>
+  <%= form.text_field :name %>
+
+  <%= form.label :url %>
+  <%= form.url_field :url %>
+
+  <%= form.label :callback_email %>
+  <%= form.email_field :callback_email %>
+
+  <%= form.label :description %>
+  <%= form.text_area :description %>
+
+  <%= form.submit "Submit Request" %>
+<% end %>
+```
+
 ## Webring::WidgetController
 
 The Widget controller serves a JavaScript widget that can be embedded on member sites.

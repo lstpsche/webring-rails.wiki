@@ -1,7 +1,7 @@
 > [!WARNING]
-> We recommend installing the gem using the [Quick Start](#quick-start) method below, as it automatically sets up all necessary components and is the easiest way to get started.
+> We recommend installing the gem using the [Step-by-Step Guide](#step-by-step-guide) below, as it automatically sets up all necessary components and is the easiest way to get started.
 
-## Quick Start
+## Step-by-Step Guide
 
 Add this line to your application's Gemfile:
 
@@ -22,72 +22,21 @@ rails generate webring:install
 rails generate webring:member
 
 # Create the navigation controller
-rails generate webring:controller
-
-# Run migrations
-rails db:migrate
+rails generate webring:navigation_controller
 ```
 
-## Manual Setup
-
-If you prefer to set things up step by step:
-
-1. Add the gem to your Gemfile:
-
-```ruby
-gem 'webring_rails'
-```
-
-2. Install the gem:
+### Optional Features
 
 ```bash
-bundle install
+# Enable the membership request system
+rails generate webring:membership_request
+
+# Add membership request controller and routes
+rails generate webring:membership_requests_controller
 ```
 
-3. Mount the engine in your routes:
-
-```ruby
-# config/routes.rb
-Rails.application.routes.draw do
-  mount Webring::Engine => '/webring', as: 'webring'
-
-  # Your other routes...
-end
-```
-
-4. Create necessary migrations:
-
-```bash
-rails generate migration CreateWebringMembers uid:string name:string url:string
-```
-
-5. Configure your migration:
-
-```ruby
-class CreateWebringMembers < ActiveRecord::Migration[6.0]
-  def change
-    create_table :webring_members do |t|
-      t.string :uid, null: false, index: { unique: true }
-      t.string :name, null: false, index: { unique: true }
-      t.string :url, null: false, index: { unique: true }
-
-      t.timestamps
-    end
-  end
-end
-```
-
-6. Run migrations:
+Finally, run the migrations:
 
 ```bash
 rails db:migrate
-```
-
-## Setting Up Your Host Application
-
-To properly integrate the webring in your host application:
-
-```ruby
-# config/routes.rb
-root to: 'home#index'
 ```
