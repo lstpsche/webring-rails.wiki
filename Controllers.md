@@ -186,7 +186,7 @@ You can customize the widget by creating your own controller that inherits from 
 rails generate webring:custom_widget_controller
 ```
 
-This will create a `Webring::CustomWidgetController` class in your application with a template for logo customization:
+This will create a `Webring::CustomWidgetController` class in your application with a template for logo customization and default texts customization.
 
 ```ruby
 # app/controllers/webring/custom_widget_controller.rb
@@ -194,6 +194,15 @@ def logo_svg
   <<~SVG
     Add your custom logo SVG here
   SVG
+end
+
+def text_defaults
+  {
+    prev: { default: 'Prev', enforced: false },
+    random: { default: 'Random', enforced: false },
+    next: { default: 'Next', enforced: false },
+    widgetTitle: { default: 'Webring', enforced: false }
+  }
 end
 ```
 
