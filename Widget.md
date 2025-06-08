@@ -27,6 +27,7 @@ The widget can be customized through data attributes on the script tag:
 - `no-text`: Back button, random button, forward button (no text)
 - `two-way`: Back and forward buttons (no random)
 - `one-way`: Forward button only
+- `random-only`: Random button only
 
 ### Button Text (`data-button-text`)
 
@@ -46,7 +47,7 @@ The widget can be customized through data attributes on the script tag:
 ## Example With All Options
 
 ```html
-<script src='https://yourhub.com/webring/widget.js'
+<script src='https://yourhub.com/widget.js'
         data-member-uid='MEMBER_UID'
         data-widget-type='full'
         data-button-text='true'
@@ -61,16 +62,39 @@ You can include multiple widgets on the same page by specifying different target
 
 ```html
 <!-- First Widget -->
-<script src='https://yourhub.com/webring/widget.js'
+<script src='https://yourhub.com/widget.js'
         data-member-uid='MEMBER_UID'
         data-widget-type='full'
         data-target-id='webring-widget-1'></script>
 <div id='webring-widget-1'></div>
 
 <!-- Second Widget -->
-<script src='https://yourhub.com/webring/widget.js'
+<script src='https://yourhub.com/widget.js'
         data-member-uid='MEMBER_UID'
         data-widget-type='no-text'
         data-target-id='webring-widget-2'></script>
 <div id='webring-widget-2'></div>
 ```
+
+## Customizing the Widget Controller
+
+The Webring Widget can be further customized on the server-side by creating a custom widget controller in your application.
+
+### Logo Customization
+
+The primary customization currently available is replacing the default widget logo with your own SVG:
+
+1. Generate a custom widget controller:
+
+```bash
+rails generate webring:custom_widget_controller
+```
+
+2. This will create a new controller at `app/controllers/webring/custom_widget_controller.rb` with a template for logo customization (see [Custom Widget Controller](Controllers#customizing-the-widget-controller)):
+
+3. Replace the SVG content with your own custom logo.
+
+> [!IMPORTANT]
+> Your custom SVG must include the `${width}`, `${height}`, and `${style}` placeholders which will be dynamically replaced when the widget is rendered. This will allow the widget to control the logo's dimensions and layout styling.
+
+4. The generator will automatically update your routes to use the custom controller.

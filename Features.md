@@ -20,6 +20,7 @@ Webring for Rails provides the following features:
 - **[Embeddable JavaScript widget](Widget)** for easy member site integration
   - [Widget controller](Controllers#webringwidgetcontroller)
   - [Customizable appearance](Widget) and behavior
+  - [Server-side customization](Widget#customizing-the-widget-controller) including logo replacement
 
 - **Optional membership request system**
   - [MembershipRequest model](Models#webringmembershiprequest) for handling join requests
@@ -53,6 +54,11 @@ WebringRails provides several generators to help you set up webring functionalit
 - **Membership Requests Controller Generator**: Creates the controller for handling membership requests
   ```bash
   rails generate webring:membership_requests_controller
+  ```
+
+- **Custom Widget Controller Generator**: Creates a controller for customizing the webring widget and updates the routes to use the custom widget controller
+  ```bash
+  rails generate webring:custom_widget_controller
   ```
 
 See [Installation](Installation) for detailed setup instructions.

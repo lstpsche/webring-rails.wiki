@@ -176,3 +176,27 @@ This view should include a form that collects the required information:
 The Widget controller serves a JavaScript widget that can be embedded on member sites.
 
 - `show` - Serves the widget.js JavaScript file with proper CORS headers
+
+### Customizing the Widget Controller
+
+You can customize the widget by creating your own controller that inherits from the default widget controller:
+
+```bash
+# Generate a custom widget controller
+rails generate webring:custom_widget_controller
+```
+
+This will create a `Webring::CustomWidgetController` class in your application with a template for logo customization:
+
+```ruby
+# app/controllers/webring/custom_widget_controller.rb
+def logo_svg
+  <<~SVG
+    Add your custom logo SVG here
+  SVG
+end
+```
+
+The generator will automatically update your routes to use the custom controller instead of the default one.
+
+See the [Widget Customization](Widget#customizing-the-widget-controller) section for more details.

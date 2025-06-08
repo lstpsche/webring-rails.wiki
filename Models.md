@@ -8,7 +8,6 @@ The Member model includes:
 
 - **Validations** for presence and uniqueness of `url`, uniqueness of `name`, and presence and uniqueness of `uid`
 - **Automatic generation** of unique UID (32-character hex string) for each member
-- **Automatic population** of `name` from `url` if name is not provided
 
 ### Navigation Methods
 
