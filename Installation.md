@@ -6,7 +6,7 @@
 Add this line to your application's Gemfile:
 
 ```ruby
-gem 'webring_rails'
+gem 'webring-rails'
 ```
 
 Run:

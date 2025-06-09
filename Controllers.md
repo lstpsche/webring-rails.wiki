@@ -191,9 +191,9 @@ This will create a `Webring::CustomWidgetController` class in your application w
 ```ruby
 # app/controllers/webring/custom_widget_controller.rb
 def logo_svg
-  <<~SVG
+  <<~HTML
     Add your custom logo SVG here
-  SVG
+  HTML
 end
 
 def text_defaults
