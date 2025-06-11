@@ -70,6 +70,29 @@ end
 
 **Note**: The Navigation module requires models to have `uid` and `created_at` columns for its default implementation.
 
+### Status-Aware Navigation
+
+The Navigation module automatically filters by member status, ensuring that only active members participate in webring navigation:
+
+- **Active members only**: All navigation methods (`find_next`, `find_previous`, `find_random`) automatically scope to active members using the `active` scope
+- **Disabled member protection**: Disabled members are completely excluded from webring navigation
+- **Source member validation**: The navigation controller validates that the source member is active before processing navigation requests
+
+#### Navigation Method Behavior
+
+- `find_next(source_member_uid)`: Finds the next active member after the specified member. If no active source member is found, returns the first active member by creation time.
+- `find_previous(source_member_uid)`: Finds the previous active member before the specified member. If no active source member is found, returns the last active member by creation time.
+- `find_random(source_member_uid: nil)`: Finds a random active member, excluding the source member if provided. Uses efficient `exists?` checks to optimize performance.
+
+#### Controller-Level Protection
+
+The Navigation controller adds additional protection by:
+
+- Using `before_action :find_member` to verify the source member exists and is active
+- Checking member existence with `check_member_exists` for random navigation
+- Ensuring at least one active member exists with `ensure_members_exist`
+- Returning appropriate error responses (404) when no valid members are found
+
 ## Webring::MembershipRequestActions
 
 The MembershipRequestActions module provides methods for handling membership request approval and rejection. It's designed to be included in models that handle membership requests.

@@ -6,9 +6,11 @@ Webring for Rails provides the following features:
   - [Member model](Models#webringmember) with UID generation and validation
   - [Navigation controller](Controllers#webringnavigationcontroller) for webring traversal
   - [Members controller](Controllers#webringmemberscontroller) with full CRUD functionality
+  - **Status management** with `active` and `disabled` states for member control
 
 - **Circular navigation system** between member websites
   - [Navigation module](Modules#webringnavigation) provides next/previous/random traversal
+  - **Status-aware navigation** that automatically excludes disabled members
   - Secure redirections with `allow_other_host` support
   - Handles edge cases when members are added or removed
 
@@ -16,6 +18,11 @@ Webring for Rails provides the following features:
   - 32-character hexadecimal unique identifiers
   - Prevents sequential ID enumeration attacks
   - Automatic generation for new members
+
+- **Member status management** for webring administration
+  - `active` and `disabled` status states
+  - Easy toggling between states using enum methods
+  - Status tracking in database with proper defaults
 
 - **[Embeddable JavaScript widget](Widget)** for easy member site integration
   - [Widget controller](Controllers#webringwidgetcontroller)

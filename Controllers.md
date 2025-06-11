@@ -1,12 +1,31 @@
 ## Webring::NavigationController
 
-The Navigation controller is responsible for handling all webring navigation requests and redirecting users between member sites.
+The Navigation controller is responsible for handling all webring navigation requests and redirecting users between member sites. It includes built-in protection against navigation to disabled members.
 
 ### Available Actions
 
-- `next` - Redirects to the next member in the webring
-- `previous` - Redirects to the previous member in the webring
-- `random` - Redirects to a random member in the webring
+- `next` - Redirects to the next active member in the webring
+- `previous` - Redirects to the previous active member in the webring
+- `random` - Redirects to a random active member in the webring
+
+### Status-Aware Navigation
+
+The Navigation controller automatically filters navigation to only include active members:
+
+- **Source member validation**: Verifies that the source member exists and has `active` status before processing navigation
+- **Active members only**: All navigation actions only redirect to members with `active` status
+- **Error handling**: Returns 404 responses when:
+  - Source member is not found or disabled
+  - No active members exist in the webring
+  - Navigation target cannot be determined
+
+### Request Validation
+
+The controller includes several `before_action` callbacks for validation:
+
+- `find_member` (for next/previous): Ensures the source member exists and is active
+- `ensure_members_exist` (for random): Verifies at least one active member exists
+- `check_member_exists` (for random): Validates the source member when provided
 
 ### How to Use
 
@@ -76,7 +95,7 @@ The Members controller provides full CRUD functionality for managing webring mem
 
 #### `create`
 - **Route**: POST /webring/members
-- **Parameters**: `member[name]`, `member[url]`
+- **Parameters**: `member[name]`, `member[url]`, `member[status]`
 - **Logic**: Creates a new member with the provided parameters
 - **Result**:
   - On success: Redirects to `admin_panel_member_path(@member)` (member show page) with a success notice
@@ -90,7 +109,7 @@ The Members controller provides full CRUD functionality for managing webring mem
 
 #### `update`
 - **Route**: PATCH/PUT /webring/members/:id
-- **Parameters**: `id` (member's UID), `member[name]`, `member[url]`
+- **Parameters**: `id` (member's UID), `member[name]`, `member[url]`, `member[status]`
 - **Logic**: Updates the member with the provided parameters
 - **Result**:
   - On success: Redirects to `admin_panel_member_path(@member)` (member show page) with a success notice
