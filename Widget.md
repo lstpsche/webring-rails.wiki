@@ -44,6 +44,12 @@ The widget can be customized through data attributes on the script tag:
 
 - Sets a custom ID for the target container (default: `webring-widget`)
 
+### Theme Options
+
+- `data-theme`: Sets the visual theme for the widget
+  - `light`: Light theme with white background and black text (default)
+  - `dark`: Dark theme with black background and white text
+
 ### Custom Text Options
 
 - `data-prev-text`: Sets custom text for the "previous" button (default: "Prev")
@@ -59,6 +65,7 @@ The widget can be customized through data attributes on the script tag:
         data-widget-type='full'
         data-button-text='true'
         data-styles='full'
+        data-theme='dark'
         data-target-id='custom-widget-id'
         data-prev-text='Previous'
         data-random-text='Surprise Me'
@@ -86,6 +93,108 @@ You can include multiple widgets on the same page by specifying different target
         data-target-id='webring-widget-2'></script>
 <div id='webring-widget-2'></div>
 ```
+
+## Member-side Widget Style Customization
+
+Members can customize the widget's appearance beyond the built-in themes by overriding CSS custom properties (CSS variables) in their own stylesheets. This provides fine-grained control over colors, backgrounds, and other visual aspects while maintaining compatibility with the widget's structure.
+
+> [!NOTE]
+> CSS variable customization is meant to be used by **member sites**.
+
+### Available CSS Variables
+
+The widget exposes the following CSS custom properties that members can override:
+
+#### Background and Layout
+- `--webring-theme-bg`: Main widget background color
+- `--webring-theme-border`: Border color for the widget container (full widget type only)
+- `--webring-theme-text`: Color for the widget title text
+
+#### Button Styling
+- `--webring-theme-btn-bg`: Button background color
+- `--webring-theme-btn-border`: Button border color
+- `--webring-theme-btn-text`: Button text color
+- `--webring-theme-btn-hover-bg`: Button background color on hover/active states
+- `--webring-theme-btn-hover-text`: Button text color on hover/active states
+
+### How to Override Variables
+
+Members can add custom CSS to their site to override these variables. The approach depends on whether you want to support both themes or just the light theme:
+
+#### Light Theme Only
+
+If you only want to support the light theme, you can use the basic `.webring-nav` selector:
+
+```css
+/* Custom widget styling - light theme only */
+.webring-nav {
+  --webring-theme-bg: #f0f8ff;
+  --webring-theme-border: #4169e1;
+  --webring-theme-text: #191970;
+  --webring-theme-btn-bg: #ffffff;
+  --webring-theme-btn-border: #4169e1;
+  --webring-theme-btn-text: #4169e1;
+  --webring-theme-btn-hover-bg: #4169e1;
+  --webring-theme-btn-hover-text: #ffffff;
+}
+```
+
+> [!IMPORTANT]
+> Using just `.webring-nav` will **not** override dark theme variables due to CSS specificity. The dark theme selector `.webring-nav[data-theme="dark"]` has higher specificity and will take precedence.
+
+#### Supporting Both Themes
+
+If you want to support both light and dark themes, you **must** use the `data-theme` attribute selectors to ensure proper CSS specificity:
+
+```css
+/* Custom light theme styling */
+.webring-nav[data-theme="light"] {
+  --webring-theme-bg: #fff8dc;
+  --webring-theme-border: #daa520;
+  --webring-theme-text: #8b4513;
+}
+
+/* Custom dark theme styling */
+.webring-nav[data-theme="dark"] {
+  --webring-theme-bg: #2f2f2f;
+  --webring-theme-border: #87ceeb;
+  --webring-theme-text: #f0f8ff;
+}
+```
+
+### Complete Customization Example
+
+Here's a complete example showing how a member might customize their widget to match their site's branding:
+
+```html
+<!-- In the member's HTML -->
+<script src='https://yourhub.com/widget.js'
+        data-member-uid='MEMBER_UID'
+        data-widget-type='full'
+        data-theme='light'></script>
+<div id='webring-widget'></div>
+
+<!-- In the member's CSS -->
+<style>
+.webring-nav {
+  /* Custom brand colors */
+  --webring-theme-bg: #fef7e0;
+  --webring-theme-border: #f59e0b;
+  --webring-theme-text: #92400e;
+  --webring-theme-btn-bg: #fbbf24;
+  --webring-theme-btn-border: #f59e0b;
+  --webring-theme-btn-text: #92400e;
+  --webring-theme-btn-hover-bg: #f59e0b;
+  --webring-theme-btn-hover-text: #ffffff;
+}
+</style>
+```
+
+### CSS Specificity Notes
+
+- Member CSS variables will override the widget's default theme variables
+- Use standard CSS specificity rules if you need to ensure your customizations take precedence
+- The widget's CSS is inserted at the beginning of the `<head>` to allow member styles to override it easily
 
 ## Customizing the Widget Controller
 
