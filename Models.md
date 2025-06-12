@@ -6,7 +6,7 @@ The Member model is the core component of your webring, representing each site i
 
 The Member model includes:
 
-- **Validations** for presence and uniqueness of `url`, uniqueness of `name`, and presence and uniqueness of `uid`
+- **Validations** for presence and uniqueness of `url` and `uid`, and uniqueness of `name`
 - **Automatic generation** of unique UID (32-character hex string) for each member
 - **Status management** with `active` and `disabled` states for controlling member visibility in navigation
 
@@ -47,17 +47,48 @@ The following navigation methods are provided by the [`Webring::Navigation`](Mod
 - `find_previous(source_member_uid)` - Finds the previous member before the given UID
 - `find_random(source_member_uid: nil)` - Finds a random member, excluding the source member
 
+### Associations
+
+- `belongs_to :membership_request` - Optional association with the membership request that created this member
+
+### Attributes
+
+- `name` - The display name of the site
+- `url` - The URL of the site (must be unique)
+- `owner_email` - Contact email for the website owner
+- `description` - A description of the site
+- `uid` - Unique identifier (automatically generated, 32-character hex string)
+- `status` - The current status (active or disabled)
+- `webring_membership_request_id` - Foreign key linking to the membership request that created this member (optional)
+
 ### Example Usage
 
 ```ruby
 # Creating a new member
-member = Webring::Member.create(url: "https://example.com", name: "Example Site")
+member = Webring::Member.create(
+  url: "https://example.com",
+  name: "Example Site"
+)
 member.active?  # => true
+
+# Creating a member with owner email
+member_with_email = Webring::Member.create(
+  url: "https://example2.com",
+  name: "Example Site 2",
+  owner_email: "owner@example.com"
+)
+
+# Creating a member with description
+member_with_description = Webring::Member.create(
+  url: "https://example3.com",
+  name: "Example Site 3",
+  description: "A great example site"
+)
 
 # Creating a member with specific status
 disabled_member = Webring::Member.create(
   url: "https://disabled.com",
-  name: "Disabled Site",
+  name: "Disabled Site"
   status: :disabled
 )
 
@@ -106,7 +137,7 @@ The following action methods are provided by the `Webring::MembershipRequestActi
 - `url` - The URL of the site (must be unique)
 - `description` - A description of the site
 - `callback_email` - Email for contacting the requester, how to use it is up to you
-- `status` - The current status (pending, approved, or rejected)
+- `status` - The current status (pending, approved, or rejected). Default value is `pending`
 
 ### Example Usage
 

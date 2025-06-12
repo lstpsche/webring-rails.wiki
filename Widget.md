@@ -10,7 +10,7 @@ To add the webring widget to a member's site, include the following code:
 
 ```html
 <!-- Webring Widget -->
-<script src='https://yourhub.com/webring/widget.js' data-member-uid='MEMBER_UID'></script>
+<script src='https://yourhub.com/widget.js' data-member-uid='MEMBER_UID'></script>
 <div id='webring-widget'></div>
 <!-- End Webring Widget -->
 ```

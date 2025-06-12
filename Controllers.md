@@ -196,6 +196,14 @@ The Widget controller serves a JavaScript widget that can be embedded on member 
 
 - `show` - Serves the widget.js JavaScript file with proper CORS headers
 
+### Route Information
+
+The widget is served at `/widget.js` (configured by the install generator, not at `/webring/widget.js`). This allows member sites to include the widget using:
+
+```html
+<script src='https://your-domain.com/widget.js' data-member-uid='MEMBER_UID'></script>
+```
+
 ### Customizing the Widget Controller
 
 You can customize the widget by creating your own controller that inherits from the default widget controller:
