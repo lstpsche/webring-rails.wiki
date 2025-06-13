@@ -116,6 +116,7 @@ The widget exposes the following CSS custom properties that members can override
 - `--webring-theme-btn-text`: Button text color
 - `--webring-theme-btn-hover-bg`: Button background color on hover/active states
 - `--webring-theme-btn-hover-text`: Button text color on hover/active states
+- `--webring-theme-font-family`: Font family for the widget
 
 ### How to Override Variables
 
@@ -136,6 +137,7 @@ If you only want to support the light theme, you can use the basic `.webring-nav
   --webring-theme-btn-text: #4169e1;
   --webring-theme-btn-hover-bg: #4169e1;
   --webring-theme-btn-hover-text: #ffffff;
+  --webring-theme-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 ```
 
@@ -186,6 +188,7 @@ Here's a complete example showing how a member might customize their widget to m
   --webring-theme-btn-text: #92400e;
   --webring-theme-btn-hover-bg: #f59e0b;
   --webring-theme-btn-hover-text: #ffffff;
+  --webring-theme-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
 </style>
 ```
