@@ -1,3 +1,61 @@
+# Controllers
+
+Webring for Rails provides several controllers to handle different aspects of webring functionality. With the introduction of the `webring_routes` helper, setting up these controllers and their routes has become much simpler.
+
+## Routing Configuration
+
+### Using webring_routes Helper
+
+The `webring_routes` helper method automatically configures all necessary routes for your webring controllers:
+
+```ruby
+# config/routes.rb
+Rails.application.routes.draw do
+  # Default setup - uses standard controllers
+  webring_routes
+
+  # Custom controllers
+  webring_routes navigation: :custom_navigation, widget: :custom_widget
+
+  # Skip certain components
+  webring_routes skip_membership_requests: true, skip_metrics: true
+end
+```
+
+This approach:
+- **Simplifies configuration**: One line replaces dozens of route declarations
+- **Ensures consistency**: All necessary routes are set up correctly
+- **Supports customization**: Easy to specify custom controllers
+- **Maintains compatibility**: Works with both generated and custom controllers
+
+### Generated Routes
+
+The `webring_routes` helper generates these routes:
+
+| Route | Controller Action | Purpose |
+|-------|------------------|---------|
+| `GET /widget.js` | `webring/widget#show` | Serves the JavaScript widget |
+| `GET /webring/next` | `webring/navigation#next` | Navigate to next site |
+| `GET /webring/previous` | `webring/navigation#previous` | Navigate to previous site |
+| `GET /webring/random` | `webring/navigation#random` | Navigate to random site |
+| `POST /metrics/widget_fetched` | `metrics#widget_fetched` | Track widget usage |
+| `GET /webring/membership_requests/new` | `webring/membership_requests#new` | New membership request form |
+| `POST /webring/membership_requests` | `webring/membership_requests#create` | Create membership request |
+
+### Custom Controller Integration
+
+When you generate custom controllers, they automatically work with the `webring_routes` helper:
+
+```bash
+# Generate custom controllers
+rails generate webring:navigation_controller
+rails generate webring:custom_widget_controller
+
+# Configure routes to use custom controllers
+# config/routes.rb
+webring_routes navigation: :custom_navigation, widget: :custom_widget
+```
+
 ## Webring::NavigationController
 
 The Navigation controller is responsible for handling all webring navigation requests and redirecting users between member sites. It includes built-in protection against navigation to disabled members.
@@ -32,9 +90,9 @@ The controller includes several `before_action` callbacks for validation:
 To use the navigation controller in your webring implementation, you need to create navigation links that point to your application's navigation routes with the `source_member_uid` parameter:
 
 ```
+https://your-app.com/webring/next?source_member_uid=abc123...
 https://your-app.com/webring/previous?source_member_uid=abc123...
 https://your-app.com/webring/random?source_member_uid=abc123...
-https://your-app.com/webring/next?source_member_uid=abc123...
 ```
 
 ### Customizing Navigation Behavior
@@ -194,7 +252,17 @@ This view should include a form that collects the required information:
 
 The Widget controller serves a JavaScript widget that can be embedded on member sites.
 
-- `show` - Serves the widget.js JavaScript file with proper CORS headers
+### Available Actions
+
+#### `show`
+- **Route**: GET /widget.js
+- **Format**: JavaScript (application/javascript)
+- **Logic**: Serves the webring widget JavaScript with dynamic server-side customizations
+- **CORS**: Configured with proper CORS headers for cross-domain embedding
+- **Template replacement**: Replaces placeholders in the widget JavaScript with:
+  - Custom logo SVG function
+  - Default text configurations
+  - Metrics tracking endpoint (if provided)
 
 ### Route Information
 
@@ -203,6 +271,36 @@ The widget is served at `/widget.js` (configured by the install generator, not a
 ```html
 <script src='https://your-domain.com/widget.js' data-member-uid='MEMBER_UID'></script>
 ```
+
+### Server-Side Customization Methods
+
+The widget controller provides several methods that can be overridden for customization:
+
+#### `logo_svg`
+Returns the SVG markup for the widget logo. Must include `${width}`, `${height}`, and `${style}` placeholders for dynamic sizing.
+
+#### `text_defaults`
+Returns a hash defining default texts for widget elements:
+
+```ruby
+{
+  prev: { default: 'Prev', enforced: false },
+  random: { default: 'Random', enforced: false },
+  next: { default: 'Next', enforced: false },
+  widgetTitle: { default: 'Webring', enforced: false }
+}
+```
+
+#### `widget_fetch_metrics_path`
+Returns the path for widget usage metrics tracking. Returns `nil` by default (no tracking). Override to enable metrics:
+
+```ruby
+def widget_fetch_metrics_path
+  '/webring/metrics/widget_fetched'
+end
+```
+
+When a path is provided, the widget automatically sends POST requests with member UIDs to track usage.
 
 ### Customizing the Widget Controller
 
@@ -213,7 +311,7 @@ You can customize the widget by creating your own controller that inherits from 
 rails generate webring:custom_widget_controller
 ```
 
-This will create a `Webring::CustomWidgetController` class in your application with a template for logo customization and default texts customization.
+This will create a `Webring::CustomWidgetController` class in your application with a template for logo customization, default texts customization, and metrics tracking.
 
 ```ruby
 # app/controllers/webring/custom_widget_controller.rb
@@ -230,6 +328,10 @@ def text_defaults
     next: { default: 'Next', enforced: false },
     widgetTitle: { default: 'Webring', enforced: false }
   }
+end
+
+def widget_fetch_metrics_path
+  '/webring/metrics/widget_fetched'
 end
 ```
 

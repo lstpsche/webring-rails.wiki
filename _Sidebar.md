@@ -2,9 +2,14 @@
 
 - [Home](Home)
 - [Installation](Installation)
-  - [Step-by-Step Guide](Installation#step-by-step-guide)
-  - [Manual Setup](Installation#manual-setup)
+  - [Step-by-Step Guide](Installation#step-by-step-guide-with-webring_routes-helper)
+  - [Using webring_routes Helper](Installation#using-webring_routes-helper)
+  - [Legacy Installation](Installation#legacy-installation-manual-setup)
 - [Features](Features)
+- [Routing](Routing)
+  - [webring_routes Helper](Routing#webring_routes-helper)
+  - [Configuration Options](Routing#configuration-options)
+  - [Migration from Manual Setup](Routing#migration-from-manual-setup)
 
 ## Reference
 
@@ -17,6 +22,7 @@
     - [Status-Aware Navigation](Modules#status-aware-navigation)
   - [MembershipRequestActions](Modules#webringmembershiprequestactions)
 - [Controllers](Controllers)
+  - [Routing Configuration](Controllers#routing-configuration)
   - [Navigation](Controllers#webringnavigationcontroller)
   - [Members](Controllers#webringmemberscontroller)
   - [MembershipRequests](Controllers#webringmembershiprequestscontroller)

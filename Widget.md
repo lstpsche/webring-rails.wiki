@@ -203,9 +203,17 @@ Here's a complete example showing how a member might customize their widget to m
 
 The Webring Widget can be further customized on the server-side by creating a custom widget controller in your application.
 
+### Available Customizations
+
+The widget controller supports several customization options:
+
+- **Logo replacement**: Customize the widget logo with your own SVG
+- **Default text customization**: Override default button and title texts
+- **Metrics tracking**: Enable widget usage analytics
+
 ### Logo Customization
 
-The primary customization currently available is replacing the default widget logo with your own SVG:
+You can replace the default widget logo with your own SVG:
 
 1. Generate a custom widget controller:
 
@@ -250,3 +258,67 @@ If any entry is missing, the gem's default texts will be used for that entry.
 
 > [!NOTE]
 > The `enforced` flag is used to determine if the default text should be enforced over any client-side customization via data attributes. Meaning, if the `enforced` flag is `true`, the default text will be used even if the client-side customization is provided. Thus, making your customization webring-wide.
+
+### Metrics Tracking
+
+The widget controller supports optional metrics tracking to monitor widget usage across member sites. When enabled, the widget will automatically send a POST request to your metrics endpoint whenever it's loaded on a member site.
+
+#### Enabling Metrics Tracking
+
+To enable metrics tracking, override the `widget_fetch_metrics_path` method in your custom widget controller:
+
+```ruby
+# app/controllers/webring/custom_widget_controller.rb
+class Webring::CustomWidgetController < Webring::WidgetController
+  private
+
+  def widget_fetch_metrics_path
+    '/webring/metrics/widget_fetched'
+  end
+end
+```
+
+#### How Metrics Tracking Works
+
+When a metrics path is provided:
+
+1. **Automatic tracking**: The widget automatically sends a POST request when loaded
+2. **Member identification**: The request includes the member's UID for identification
+3. **Silent failure**: If the metrics endpoint is unavailable, the widget continues to function normally
+4. **No user impact**: Metrics tracking doesn't affect widget functionality or user experience
+
+#### Request Format
+
+The metrics request is sent as JSON with the following structure:
+
+```json
+{
+  "uid": "member_unique_identifier"
+}
+```
+
+#### Implementing a Metrics Endpoint
+
+You'll need to create a controller and route to handle the metrics data:
+
+```ruby
+# app/controllers/metrics_controller.rb
+class MetricsController < ApplicationController
+  skip_forgery_protection only: [:widget_fetched]
+
+  def widget_fetched
+    member_uid = params[:uid]
+
+    # Process the metrics data as needed
+    # Example: increment a counter, log to analytics, etc.
+
+    head :ok
+  end
+end
+
+# config/routes.rb
+post '/webring/metrics/widget_fetched', to: 'metrics#widget_fetched'
+```
+
+> [!TIP]
+> By default, the base `Webring::WidgetController` returns `nil` for `widget_fetch_metrics_path`, which disables metrics tracking. Only override this method if you want to enable metrics collection.

@@ -14,6 +14,12 @@ Webring for Rails provides the following features:
   - Secure redirections with `allow_other_host` support
   - Handles edge cases when members are added or removed
 
+- **Streamlined routing configuration** with `webring_routes` helper
+  - **One-line setup**: Similar to Devise's `devise_for` approach
+  - **Customizable controllers**: Easy switching between default and custom controllers
+  - **Flexible configuration**: Control mount paths, skip components, and more
+  - **Route consistency**: Ensures all webring routes are configured correctly
+
 - **UID-based member identification** for security
   - 32-character hexadecimal unique identifiers
   - Prevents sequential ID enumeration attacks
@@ -28,20 +34,41 @@ Webring for Rails provides the following features:
   - [Widget controller](Controllers#webringwidgetcontroller)
   - [Customizable appearance](Widget) and behavior
   - [Server-side customization](Widget#customizing-the-widget-controller) including logo replacement
+  - [Optional metrics tracking](Widget#metrics-tracking) for widget usage analytics
 
 - **Optional membership request system**
   - [MembershipRequest model](Models#webringmembershiprequest) for handling join requests
   - [MembershipRequests controller](Controllers#webringmembershiprequestscontroller) for submitting requests
   - Simple approval workflow for managing new members
 
+## Routing Configuration
+
+### webring_routes Helper
+
+The `webring_routes` helper method provides a Devise-like approach to configuring webring routes:
+
+```ruby
+# Basic usage - sets up all default routes
+webring_routes
+
+# Custom controllers
+webring_routes navigation: :custom_navigation, widget: :custom_widget
+
+# Advanced configuration
+webring_routes(
+  mount_path: 'network'
+)
+```
+
+**Benefits:**
+- **Cleaner routes.rb**: Single line replaces dozens of route declarations
+- **Consistent setup**: Ensures all necessary routes are configured correctly
+- **Easy customization**: Simple options for common configuration needs
+- **Future-proof**: Route changes are handled automatically in gem updates
+
 ## Generators
 
 WebringRails provides several generators to help you set up webring functionality in your application:
-
-- **Installation Generator**: Mounts the Webring engine in your routes.rb
-  ```bash
-  rails generate webring:install
-  ```
 
 - **Member Model Generator**: Creates the Webring::Member model with necessary fields
   ```bash
@@ -63,10 +90,18 @@ WebringRails provides several generators to help you set up webring functionalit
   rails generate webring:membership_requests_controller
   ```
 
-- **Custom Widget Controller Generator**: Creates a controller for customizing the webring widget and updates the routes to use the custom widget controller
+- **Custom Widget Controller Generator**: Creates a controller for customizing the webring widget
   ```bash
   rails generate webring:custom_widget_controller
   ```
+
+- **Installation Generator** *(Legacy)*: Manually mounts the Webring engine in routes.rb
+  ```bash
+  rails generate webring:install  # Only needed for manual setup
+  ```
+
+> [!TIP]
+> The installation generator is no longer needed when using the `webring_routes` helper. Simply add `webring_routes` to your routes.rb file instead.
 
 See [Installation](Installation) for detailed setup instructions.
 
